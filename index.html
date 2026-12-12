@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROCEDURAL SHENZHEN · 程序化深圳城市生成器</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='14' height='14' rx='3' transform='rotate(45 16 16)' fill='%232e6b4e'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
+
+    <header id="topbar">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <h1>PROCEDURAL SHENZHEN</h1>
+          <p>程序化深圳城市生成器 · 山海相拥 · 湾区都市</p>
+        </div>
+      </div>
+      <div class="tools">
+        <label class="seed">
+          <span>SEED</span>
+          <input id="seed" type="text" value="20261112" spellcheck="false" autocomplete="off" />
+        </label>
+        <button id="btn-random" class="btn ghost" title="随机种子">随机</button>
+        <button id="btn-gen" class="btn primary">生成城市</button>
+        <button id="btn-undo" class="btn ghost" title="撤销上一步参数修改">撤销</button>
+        <button id="btn-reset" class="btn ghost" title="恢复默认参数">重置参数</button>
+      </div>
+      <div class="right">
+        <div class="seg" id="mode">
+          <button data-mode="day" class="on">日景</button>
+          <button data-mode="dusk">黄昏</button>
+          <button data-mode="night">夜景</button>
+        </div>
+        <button id="btn-panels" class="btn ghost" title="显示 / 隐藏面板">面板</button>
+        <button id="btn-full" class="btn ghost" title="全屏">全屏</button>
+      </div>
+    </header>
+
+    <aside id="left" class="panel">
+      <div class="panel-head">
+        <h2>城市参数</h2>
+        <span id="status" class="status">生成中…</span>
+      </div>
+      <div id="groups"></div>
+    </aside>
+
+    <aside id="right" class="panel">
+      <div class="panel-head"><h2>场景信息</h2></div>
+      <dl id="info"></dl>
+      <div class="panel-head sub"><h2>图层</h2></div>
+      <div id="layers" class="chips"></div>
+      <div class="panel-head sub"><h2>动态效果</h2></div>
+      <div id="dynamics" class="chips"></div>
+      <p class="hint">左键拖动旋转 · 右键拖动平移 · 滚轮缩放</p>
+    </aside>
+
+    <nav id="cameras"></nav>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
